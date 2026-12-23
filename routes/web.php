@@ -10,6 +10,7 @@ use App\Http\Controllers\ExportReviewController;
 use App\Http\Controllers\ExportReviewPdfController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\MidtransWebhookController;
+use App\Http\Controllers\SitemapController;
 use App\Livewire\Admin\AdminDashboard;
 use App\Livewire\Admin\ManagePromoCodes;
 use App\Livewire\Admin\ManageSubscriptionPlans;
@@ -32,6 +33,8 @@ Route::get('/', function () {
 
     return view('welcome', compact('plans'));
 })->name('home');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::post('/webhooks/midtrans', [MidtransWebhookController::class, 'handle'])
     ->name('webhooks.midtrans');

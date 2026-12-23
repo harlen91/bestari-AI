@@ -1,5 +1,47 @@
+@php
+    $seoSiteUrl = rtrim((string) config('seo.site_url', url('/')), '/');
+    $offers = $plans->map(fn ($plan): array => [
+        '@type' => 'Offer',
+        'name' => $plan->name,
+        'price' => (string) $plan->price_idr,
+        'priceCurrency' => 'IDR',
+        'availability' => 'https://schema.org/InStock',
+        'url' => $seoSiteUrl.'/register',
+    ])->values()->all();
+
+    $jsonLd = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                'name' => 'Bestari.ai',
+                'url' => $seoSiteUrl,
+                'logo' => $seoSiteUrl.'/apple-touch-icon.png',
+            ],
+            [
+                '@type' => 'WebSite',
+                'name' => 'Bestari.ai',
+                'url' => $seoSiteUrl,
+                'inLanguage' => 'id-ID',
+            ],
+            [
+                '@type' => 'SoftwareApplication',
+                'name' => 'Bestari.ai',
+                'applicationCategory' => 'EducationalApplication',
+                'operatingSystem' => 'Web',
+                'url' => $seoSiteUrl,
+                'description' => config('seo.default_description'),
+                'offers' => $offers,
+            ],
+        ],
+    ];
+@endphp
 <x-guest-layout>
-    <x-slot:title>Bestari.ai: Co-Pilot Mitra Bestari SINTA &amp; Scopus</x-slot:title>
+    <x-slot:title>Bestari.ai: Co-Pilot Mitra Bestari OJS untuk Jurnal SINTA &amp; Scopus</x-slot:title>
+    <x-slot:description>Asisten telaah forensik naskah ilmiah berbasis kutipan langsung untuk mitra bestari dan editor jurnal OJS (SINTA 1-6 dan Scopus Q1-Q4). Lengkap dengan Audit Revisi R2, Batch Desk-Eval, dan ekspor DOCX/PDF serta rekap BKD.</x-slot:description>
+    <x-slot:structuredData>
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    </x-slot:structuredData>
 
     {{-- Flip7 Teal Gradient Hero Banner --}}
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-10 sm:pb-12">
@@ -111,6 +153,34 @@
                     </li>
                 @endforeach
             </ol>
+        </div>
+    </section>
+
+    {{-- Core Capabilities Section --}}
+    <section id="fitur" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+        <div class="f7-section-title flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Kapabilitas utama untuk mitra bestari dan editor OJS</h2>
+                <p class="mt-1.5 text-sm font-medium text-[var(--f7-muted)] max-w-2xl">
+                    Dirancang untuk mempercepat pekerjaan teknis telaah tanpa mengambil alih keputusan editorial reviewer.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach ([
+                ['f7-card-teal', 'Audit Revisi Putaran ke-2', 'Bandingkan naskah revisi dan surat tanggapan penulis terhadap temuan putaran sebelumnya dengan status Terselesaikan, Parsial, atau Belum Selesai.'],
+                ['f7-card-gold', 'Pemeriksa Sitasi Deterministik', 'Deteksi sitasi yatim di dalam teks dan daftar pustaka yang tidak pernah disitir untuk format IEEE maupun APA tanpa biaya token LLM.'],
+                ['f7-card-sky', 'Batch Desk-Eval OJS (0 Kredit)', 'Skrining 1 hingga 10 naskah sekaligus untuk kelengkapan IMRaD, rasio sitasi lima tahun terakhir, dan rekomendasi awal Desk Reject atau Lanjut Peer-Review.'],
+                ['f7-card-teal', 'Ekspor DOCX, PDF & Rekap BKD', 'Unduh laporan reviu siap unggah ke OJS, salin satu klip format OJS 3.x, serta cetak log bukti kegiatan mitra bestari per semester untuk BKD/LKD.'],
+                ['f7-card-gold', 'Workspace Tim Editorial B2B', 'Kelola pool kredit bersama untuk satu jurnal atau LPPM, rubrik evaluasi bersama, serta pembagian peran Chief Editor, Section Editor, dan Reviewer.'],
+                ['f7-card-sky', 'Zero-Retention & Kwitansi LPPM', 'Hapus permanen berkas naskah rahasia setelah telaah selesai, dan unduh kwitansi pembayaran resmi bernomor untuk klaim reimbursement institusi.'],
+            ] as [$tone, $heading, $body])
+                <article class="f7-card {{ $tone }} p-5 space-y-2">
+                    <h3 class="text-base font-extrabold text-[var(--f7-ink)]">{{ $heading }}</h3>
+                    <p class="text-sm font-medium text-[var(--f7-muted)] leading-relaxed">{{ $body }}</p>
+                </article>
+            @endforeach
         </div>
     </section>
 

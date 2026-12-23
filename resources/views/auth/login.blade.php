@@ -1,5 +1,6 @@
 <x-guest-layout>
     <x-slot:title>Masuk | Bestari.ai</x-slot:title>
+    <x-slot:description>Masuk ke ruang kerja telaah forensik naskah ilmiah Bestari.ai untuk mitra bestari dan editor jurnal OJS.</x-slot:description>
 
     <div class="max-w-md mx-auto px-4 sm:px-6 py-12 lg:py-16">
         <div class="f7-card f7-card-teal p-6 sm:p-8 space-y-5">

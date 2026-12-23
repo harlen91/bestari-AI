@@ -1,0 +1,22 @@
+{
+    "name": "Bestari.ai",
+    "short_name": "Bestari.ai",
+    "description": "Co-pilot mitra bestari OJS untuk audit forensik naskah ilmiah SINTA dan Scopus berbasis kutipan langsung.",
+    "start_url": "/",
+    "display": "standalone",
+    "lang": "id",
+    "theme_color": "#177873",
+    "background_color": "#F9F7F2",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        }
+    ]
+}

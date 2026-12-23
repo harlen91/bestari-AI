@@ -1,5 +1,6 @@
 <x-guest-layout>
     <x-slot:title>Daftar Reviewer | Bestari.ai</x-slot:title>
+    <x-slot:description>Buat akun mitra bestari di Bestari.ai dan dapatkan 2 kredit uji coba untuk audit forensik naskah SINTA dan Scopus berbasis kutipan langsung.</x-slot:description>
 
     <div class="max-w-md mx-auto px-4 sm:px-6 py-12 lg:py-16">
         <div class="f7-card f7-card-gold p-6 sm:p-8 space-y-5">
