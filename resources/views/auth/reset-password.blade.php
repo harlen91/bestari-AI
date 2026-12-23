@@ -9,6 +9,7 @@
                     <span class="f7-ribbon">Kata Sandi Baru</span>
                 </div>
                 <h1 class="text-2xl font-extrabold text-[var(--f7-ink)]">Tetapkan Kata Sandi Baru</h1>
+                <p class="text-sm font-medium text-[var(--f7-muted)]">Konfirmasi alamat email akun terdaftar Anda lalu masukkan kata sandi baru.</p>
             </div>
 
             @if ($errors->any())
@@ -28,6 +29,8 @@
                         name="email"
                         type="email"
                         required
+                        autocomplete="email"
+                        placeholder="nama@kampus.ac.id"
                         value="{{ old('email', $email) }}"
                         class="f7-input w-full min-h-11 px-3.5 text-sm font-semibold"
                     >

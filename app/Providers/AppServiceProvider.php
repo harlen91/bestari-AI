@@ -11,6 +11,7 @@ use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (app()->isProduction() && str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         $this->configureSqliteConcurrency();
 
         Gate::policy(ReviewSession::class, ReviewSessionPolicy::class);
@@ -67,7 +72,6 @@ class AppServiceProvider extends ServiceProvider
             $expireMinutes = (int) config('auth.passwords.'.config('auth.defaults.passwords').'.expire', 60);
             $url = route('password.reset', [
                 'token' => $token,
-                'email' => $notifiable->getEmailForPasswordReset(),
             ]);
 
             return (new MailMessage)
