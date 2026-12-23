@@ -23,10 +23,25 @@ class LowCreditsNotification extends Notification
     {
         return (new MailMessage)
             ->subject('Saldo Kredit Telaah Bestari.ai Menipis')
-            ->greeting("Halo {$notifiable->name},")
-            ->line("Sisa kuota telaah naskah pada akun Anda saat ini adalah {$this->remainingCredits} kredit.")
-            ->line('Lakukan pengisian kuota agar proses audit naskah berikutnya tidak tertunda.')
-            ->action('Isi Ulang Kuota', route('billing'))
-            ->line('Terima kasih telah menggunakan Bestari.ai.');
+            ->view(['emails.bestari-notification', 'emails.bestari-notification-text'], [
+                'badge' => 'NOTIFIKASI KUOTA',
+                'accentTone' => 'coral',
+                'preheader' => "Sisa saldo telaah Anda saat ini {$this->remainingCredits} kredit.",
+                'heading' => 'Saldo Kredit Telaah Menipis',
+                'subtitle' => 'Isi ulang kuota agar proses audit naskah berikutnya tetap lancar.',
+                'greeting' => "Halo {$notifiable->name},",
+                'introLines' => [
+                    "Kami menginformasikan bahwa kuota telaah naskah pada akun Bestari.ai Anda hampir habis.",
+                ],
+                'details' => [
+                    'Sisa Kredit' => "{$this->remainingCredits} kredit",
+                    'Status' => $this->remainingCredits === 0 ? 'Kuota habis' : 'Menipis',
+                ],
+                'actionText' => 'Isi Ulang Kuota',
+                'actionUrl' => route('billing'),
+                'outroLines' => [
+                    'Anda tetap dapat mengakses dan mengunduh seluruh laporan reviu yang sudah selesai kapan saja.',
+                ],
+            ]);
     }
 }

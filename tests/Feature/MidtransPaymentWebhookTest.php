@@ -21,7 +21,7 @@ class MidtransPaymentWebhookTest extends TestCase
         config(['services.midtrans.server_key' => 'SB-Mid-server-testkey']);
 
         Http::fake([
-            'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+            '*/snap/v1/transactions' => Http::response([
                 'token' => 'snap-token-abc-123',
                 'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap-token-abc-123',
             ], 201),

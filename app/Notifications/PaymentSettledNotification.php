@@ -27,23 +27,37 @@ class PaymentSettledNotification extends Notification
         $bonusCredits = (int) $this->transaction->bonus_credits;
         $totalCredits = $baseCredits + $bonusCredits;
 
-        $mail = (new MailMessage)
-            ->subject("Pembayaran Diterima: {$this->transaction->order_id}")
-            ->greeting("Halo {$notifiable->name},")
-            ->line("Pembayaran Anda untuk paket {$plan?->name} sebesar {$this->transaction->formattedAmount()} telah diverifikasi.");
+        $details = [
+            'Order ID' => $this->transaction->order_id,
+            'Paket' => (string) ($plan?->name ?? 'Paket Kuota Bestari.ai'),
+            'Total Dibayar' => $this->transaction->formattedAmount(),
+            'Tambahan Kredit' => $bonusCredits > 0
+                ? "{$totalCredits} kredit ({$baseCredits} paket + {$bonusCredits} bonus promo)"
+                : "{$totalCredits} kredit telaah",
+        ];
 
         if (filled($this->transaction->invoice_number)) {
-            $mail->line("Nomor kwitansi resmi: {$this->transaction->invoice_number}.");
+            $details = ['Nomor Kwitansi' => (string) $this->transaction->invoice_number] + $details;
         }
 
-        if ($bonusCredits > 0) {
-            $mail->line("Saldo akun Anda bertambah {$totalCredits} kredit telaah naskah ({$baseCredits} paket + {$bonusCredits} bonus promo).");
-        } else {
-            $mail->line("Saldo akun Anda bertambah {$totalCredits} kredit telaah naskah.");
-        }
-
-        return $mail
-            ->action('Buka Dashboard', route('dashboard'))
-            ->line('Terima kasih telah menggunakan Bestari.ai.');
+        return (new MailMessage)
+            ->subject("Pembayaran Diterima: {$this->transaction->order_id}")
+            ->view(['emails.bestari-notification', 'emails.bestari-notification-text'], [
+                'badge' => 'PEMBAYARAN LUNAS',
+                'accentTone' => 'gold',
+                'preheader' => "Pembayaran {$this->transaction->order_id} sebesar {$this->transaction->formattedAmount()} telah terverifikasi.",
+                'heading' => 'Pembayaran Anda Telah Diterima',
+                'subtitle' => 'Kuota telaah naskah sudah otomatis ditambahkan ke saldo akun Anda.',
+                'greeting' => "Halo {$notifiable->name},",
+                'introLines' => [
+                    "Terima kasih. Pembayaran Anda untuk paket {$plan?->name} telah berhasil diverifikasi oleh sistem.",
+                ],
+                'details' => $details,
+                'actionText' => 'Buka Dashboard',
+                'actionUrl' => route('dashboard'),
+                'outroLines' => [
+                    'Anda dapat mengunduh kwitansi resmi PDF untuk keperluan LPPM atau institusi melalui halaman Billing & Kuota.',
+                ],
+            ]);
     }
 }
