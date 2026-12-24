@@ -73,6 +73,9 @@
             <a href="{{ route('admin.promos') }}" class="f7-bounce flex items-center min-h-11 px-4 rounded-full text-sm {{ request()->routeIs('admin.promos') ? 'f7-nav-active' : 'font-semibold text-[var(--f7-muted)] hover:bg-[var(--f7-primary-bg)] hover:text-[var(--f7-teal-ink)]' }}">
                 Kode Promo
             </a>
+            <a href="{{ route('admin.offers') }}" class="f7-bounce flex items-center min-h-11 px-4 rounded-full text-sm {{ request()->routeIs('admin.offers') ? 'f7-nav-active' : 'font-semibold text-[var(--f7-muted)] hover:bg-[var(--f7-primary-bg)] hover:text-[var(--f7-teal-ink)]' }}">
+                Penawaran Email
+            </a>
             <a href="{{ route('admin.users') }}" class="f7-bounce flex items-center min-h-11 px-4 rounded-full text-sm {{ request()->routeIs('admin.users') ? 'f7-nav-active' : 'font-semibold text-[var(--f7-muted)] hover:bg-[var(--f7-primary-bg)] hover:text-[var(--f7-teal-ink)]' }}">
                 Pengguna &amp; Kredit
             </a>

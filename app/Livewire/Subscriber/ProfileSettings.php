@@ -22,6 +22,8 @@ class ProfileSettings extends Component
 
     public bool $notify_on_review_completed = true;
 
+    public bool $allow_marketing_emails = true;
+
     public string $current_password = '';
 
     public string $password = '';
@@ -41,6 +43,7 @@ class ProfileSettings extends Component
         $this->preferred_language = in_array($user->preferred_language, ['id', 'en'], true) ? $user->preferred_language : 'id';
         $this->default_retention_hours = in_array($user->default_retention_hours, [24, 168, 720], true) ? $user->default_retention_hours : 168;
         $this->notify_on_review_completed = (bool) $user->notify_on_review_completed;
+        $this->allow_marketing_emails = (bool) ($user->allow_marketing_emails ?? true);
     }
 
     public function saveProfile(): void
@@ -53,6 +56,7 @@ class ProfileSettings extends Component
             'preferred_language' => ['required', 'in:id,en'],
             'default_retention_hours' => ['required', 'in:24,168,720'],
             'notify_on_review_completed' => ['boolean'],
+            'allow_marketing_emails' => ['boolean'],
         ], [
             'name.required' => 'Nama lengkap dan gelar wajib diisi.',
         ]);
@@ -63,6 +67,7 @@ class ProfileSettings extends Component
             'preferred_language' => $validated['preferred_language'],
             'default_retention_hours' => (int) $validated['default_retention_hours'],
             'notify_on_review_completed' => (bool) $validated['notify_on_review_completed'],
+            'allow_marketing_emails' => (bool) $validated['allow_marketing_emails'],
         ]);
 
         $this->profileMessage = 'Profil dan preferensi telaah berhasil disimpan.';

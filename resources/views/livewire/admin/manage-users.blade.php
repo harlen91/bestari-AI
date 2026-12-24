@@ -71,6 +71,11 @@
                             </td>
                             <td class="py-3.5 px-4 text-right">
                                 <div class="inline-flex flex-wrap justify-end gap-2">
+                                    @if ($user->role === 'subscriber')
+                                        <a href="{{ route('admin.offers', ['user' => $user->id]) }}" class="inline-flex items-center min-h-9 px-3 rounded border border-navy-core text-xs font-semibold text-navy-core hover:bg-surface-muted whitespace-nowrap">
+                                            Kirim Penawaran
+                                        </a>
+                                    @endif
                                     <button type="button" wire:click="openAdjustModal({{ $user->id }})" class="min-h-9 px-3 rounded border border-emerald-core text-xs font-semibold text-emerald-core hover:bg-surface-muted">
                                         Adjust Kredit
                                     </button>

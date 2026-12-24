@@ -11,7 +11,9 @@ use App\Http\Controllers\ExportReviewPdfController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\UnsubscribeMarketingController;
 use App\Livewire\Admin\AdminDashboard;
+use App\Livewire\Admin\ManageOfferCampaigns;
 use App\Livewire\Admin\ManagePromoCodes;
 use App\Livewire\Admin\ManageSubscriptionPlans;
 use App\Livewire\Admin\ManageSystemRubrics;
@@ -39,6 +41,10 @@ Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::post('/webhooks/midtrans', [MidtransWebhookController::class, 'handle'])
     ->name('webhooks.midtrans');
 
+Route::get('/email/unsubscribe/{user}', UnsubscribeMarketingController::class)
+    ->middleware('signed')
+    ->name('email.unsubscribe');
+
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
@@ -65,6 +71,7 @@ Route::middleware(['auth', 'active_user', 'super_admin'])->prefix('admin')->name
     Route::get('/dashboard', AdminDashboard::class)->name('dashboard');
     Route::get('/plans', ManageSubscriptionPlans::class)->name('plans');
     Route::get('/promos', ManagePromoCodes::class)->name('promos');
+    Route::get('/offers', ManageOfferCampaigns::class)->name('offers');
     Route::get('/users', ManageUsers::class)->name('users');
     Route::get('/transactions', TransactionLogs::class)->name('transactions');
     Route::get('/rubrics', ManageSystemRubrics::class)->name('rubrics');

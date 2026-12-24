@@ -28,6 +28,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'institution',
         'default_retention_hours',
         'notify_on_review_completed',
+        'allow_marketing_emails',
         'low_credit_notified_at',
         'is_active',
         'email_verified_at',
@@ -47,6 +48,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'subscription_expires_at' => 'datetime',
             'default_retention_hours' => 'integer',
             'notify_on_review_completed' => 'boolean',
+            'allow_marketing_emails' => 'boolean',
             'low_credit_notified_at' => 'datetime',
             'is_active' => 'boolean',
         ];

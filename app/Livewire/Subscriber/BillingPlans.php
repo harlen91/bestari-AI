@@ -29,6 +29,15 @@ class BillingPlans extends Component
 
     public string $promoError = '';
 
+    public function mount(PromoCodeService $promoService): void
+    {
+        $promoQuery = trim((string) request()->query('promo', ''));
+        if ($promoQuery !== '') {
+            $this->promoCodeInput = $promoQuery;
+            $this->applyPromoCode($promoService);
+        }
+    }
+
     public function applyPromoCode(PromoCodeService $promoService): void
     {
         $this->promoError = '';

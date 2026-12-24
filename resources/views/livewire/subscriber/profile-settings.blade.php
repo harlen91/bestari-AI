@@ -80,6 +80,11 @@
                 <span>Kirim notifikasi email saat audit forensik selesai diproses</span>
             </label>
 
+            <label for="profile-marketing" class="flex items-center gap-3 rounded-2xl bg-[var(--f7-cream)] border-2 border-[var(--f7-border)] p-3.5 text-sm font-semibold text-[var(--f7-ink)]">
+                <input id="profile-marketing" type="checkbox" wire:model="allow_marketing_emails" class="w-4 h-4 rounded border-2 border-[var(--f7-teal)]">
+                <span>Terima email informasi promo dan penawaran paket berlangganan</span>
+            </label>
+
             <div class="pt-2 flex justify-end">
                 <button type="submit" wire:loading.attr="disabled" wire:target="saveProfile" class="f7-btn-gold min-h-11 px-6 text-xs">
                     <span wire:loading.remove wire:target="saveProfile">Simpan Profil &amp; Preferensi</span>
